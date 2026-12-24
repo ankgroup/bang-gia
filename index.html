@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f7fa,#0c1a2b);--card:light-dark(#fff,#13263d);--ink:light-dark(#0f2740,#eef3f9);--mut:light-dark(#5a6b80,#a8b8cc);--line:light-dark(#dde4ec,#25405f);--soft:light-dark(#eaf1f8,#1a3250);--nav:#115387;--acc:#ed7c02;--blue:#115387;--teal:#5fb0f0;--accd:#b85f00}
+:root{color-scheme:light dark;--bg:light-dark(#dff4f3,#0c1a2b);--card:light-dark(#fff,#13263d);--ink:light-dark(#0f2740,#eef3f9);--mut:light-dark(#5a6b80,#a8b8cc);--line:light-dark(#c4e6e4,#25405f);--soft:light-dark(#e8f7f6,#1a3250);--nav:#115387;--acc:#ed7c02;--blue:#115387;--teal:#5fb0f0;--accd:#b85f00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
@@ -526,7 +526,7 @@ Promise.all(['flights.json','flights_jp.json'].map(u=>fetch(u).then(r=>r.ok?r.js
     D.forEach(h=>{h._l=low(h);h._n=nice(h.n);h._k=norm(h._n+' '+h.n+' '+h.a+' '+(h.ad||''))});
     const ro={'Quỹ phòng Tết 2027':-1,'Miền Bắc':0,'Miền Trung':1,'Miền Nam':2};
     D.sort((x,y)=>(ro[x.r]-ro[y.r])||x.a.localeCompare(y.a,'vi')||x._n.localeCompare(y._n,'vi'));D.forEach((h,i)=>h._i=i);
-    $('#stat').textContent=`${D.filter(h=>!h.cr).length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · ${new Set(D.map(h=>h.a)).size} điểm đến · vé máy bay đoàn · cập nhật 14/12/2026`;$('#nks').textContent=D.length.toLocaleString('vi-VN');
+    $('#stat').textContent=`${D.filter(h=>!h.cr).length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · ${new Set(D.map(h=>h.a)).size} điểm đến · vé máy bay đoàn · cập nhật 24/12/2026`;$('#nks').textContent=D.length.toLocaleString('vi-VN');
     $('#load').remove();history.replaceState(null,'');areas();filter();
   }catch(e){$('#load').textContent='Không tải được dữ liệu, vui lòng mở lại trang.'}
 })();
