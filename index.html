@@ -36,6 +36,13 @@ header{background:var(--nav);color:#fff;padding:14px 16px;position:sticky;top:0;
 .tabs button[aria-pressed=true]{background:var(--acc)}
 main{padding:14px 16px 24px}
 .info{color:var(--mut);font-size:14px;margin:0 0 8px}
+.tabs button.tet{background:#d32f2f;color:#fff;font-weight:700}
+.tabs button.tet[aria-pressed=true]{background:#d32f2f;box-shadow:inset 0 0 0 3px #ffd54f}
+.tetbox{background:linear-gradient(135deg,#fff3e3,#ffe2bf);border:2px solid #ED7C02;border-radius:16px;padding:12px 12px 4px;margin:8px 0 14px}
+.tetbox .grp{color:#c25e00!important;margin-top:4px}
+.tetbox .tile{border-left-color:#ED7C02!important;background:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tetbox{background:#3a2713}:root:not([data-theme=light]) .tetbox .tile{background:var(--card)}}
+.row .th{flex:0 0 64px;width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--soft)}
 .grp{margin:22px 0 8px;font:700 13px "Red Hat Text",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
 .row{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left;color:inherit}
 .row .nm{flex:1}
@@ -190,7 +197,7 @@ body.d header{position:static}
 <select id="area" aria-label="Điểm đến"><option value="">Điểm đến</option></select>
 </div>
 <div class="tabs" id="tabs" role="group" aria-label="Miền">
-<button aria-pressed="true" data-r="">Toàn quốc</button><button aria-pressed="false" data-r="Miền Bắc">Miền Bắc</button><button aria-pressed="false" data-r="Miền Trung">Miền Trung</button><button aria-pressed="false" data-r="Miền Nam">Miền Nam</button><button aria-pressed="false" data-r="Quỹ phòng Tết 2027">Quỹ Tết 2027</button>
+<button aria-pressed="true" data-r="">Toàn quốc</button><button aria-pressed="false" data-r="Quỹ phòng Tết 2027" class="tet">🧧 Quỹ Tết 2027</button><button aria-pressed="false" data-r="Miền Bắc">Miền Bắc</button><button aria-pressed="false" data-r="Miền Trung">Miền Trung</button><button aria-pressed="false" data-r="Miền Nam">Miền Nam</button>
 </div>
 </div></header>
 
@@ -240,7 +247,7 @@ function render(reset){
   for(const h of part){
     if(h.a!==last){html+=`<h2 class="grp">${esc(h.a)}</h2>`;last=h.a}
     const l=low(h);
-    html+=`<button class="row" data-i="${h._i}"><div class="nm"><h3>${esc(h._n)}</h3><div class="ar">${esc(h.a)}</div></div>${l!=null?`<div class="pr">từ<b>${fmt(l)}</b></div>`:''}</button>`;
+    html+=`<button class="row" data-i="${h._i}">${h.ph&&h.ph.length?`<img class="th" src="${esc(h.ph[0])}" alt="" loading="lazy">`:''}<div class="nm"><h3>${esc(h._n)}</h3><div class="ar">${esc(h.a)}</div></div>${l!=null?`<div class="pr">từ<b>${fmt(l)}</b></div>`:''}</button>`;
   }
   shown+=part.length;
   $('#list').insertAdjacentHTML('beforeend',html);
@@ -249,9 +256,9 @@ function render(reset){
 }
 function tiles(){const by={};for(const h of D){if(reg&&h.r!==reg)continue;const t=by[h.a]=by[h.a]||{a:h.a,r:h.r,n:0,l:null};t.n++;if(h._l!=null&&(t.l==null||h._l<t.l))t.l=h._l}
   const ro={'Quỹ phòng Tết 2027':-1,'Miền Bắc':0,'Miền Trung':1,'Miền Nam':2};const L=Object.values(by).sort((x,y)=>(ro[x.r]-ro[y.r])||y.n-x.n);let html='',lr=null,open=false;
-  for(const t of L){if(t.r!==lr){if(open)html+='</div>';html+=`<h2 class="grp">${esc(t.r)}</h2><div class="tiles">`;open=true;lr=t.r}
+  for(const t of L){if(t.r!==lr){if(open)html+=lr==='Quỹ phòng Tết 2027'?'</div></div>':'</div>';const tt=t.r==='Quỹ phòng Tết 2027';html+=`${tt?'<div class="tetbox">':''}<h2 class="grp">${tt?'🧧 ':''}${esc(t.r)}${tt?' – giữ chỗ sớm':''}</h2><div class="tiles">`;open=true;lr=t.r}
     html+=`<button class="tile" data-a="${esc(t.a)}"><h3>${esc(t.a)}</h3><small>${t.n} ${/du thuyền/i.test(t.a)?'du thuyền':'khách sạn'}</small>${t.l!=null?`<span><small>từ </small><b>${fmt(t.l)}đ</b></span>`:''}</button>`}
-  if(open)html+='</div>';return [html,L.length]}
+  if(open)html+=lr==='Quỹ phòng Tết 2027'?'</div></div>':'</div>';return [html,L.length]}
 function filter(){
   const q=norm($('#q').value.trim()),a=$('#area').value,tm=!q&&!a;
   F=tm?[]:D.filter(h=>(!reg||h.r===reg)&&(!a||h.a===a)&&(!q||h._k.includes(q)));
