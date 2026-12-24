@@ -387,6 +387,7 @@ function setAdd(v){add=Math.max(0,Math.round(v||0))*1000;const y=window.scrollY;
 /* post text */
 function postText(h0){const h=h0;
   let s=`${h.cr?'🛳️':'🏨'} ${h._n.toUpperCase()}\n📍 ${h.a}${h.ad?' – '+h.ad.replace(/^Địa chỉ:\s*/i,''):''}\n`;
+  if(h.pt)s+=`\n${h.pt}\n`;
   const l=low(h,add);if(l!=null)s+=`💰 Giá chỉ từ ${fmt(l)}đ/${U(h)}\n`;
   s+=h.cr?`\nBẢNG GIÁ (VNĐ, đơn vị ghi ở từng bảng)\n`:`\nBẢNG GIÁ (VNĐ/phòng/đêm)\n`;
   for(const x of subs(h)){const v=V1(x),c=cols(v);if(!v.rm.length)continue;if(x.t)s+=`\n${x.t}\n`;
