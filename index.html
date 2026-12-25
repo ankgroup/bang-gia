@@ -247,7 +247,7 @@ function render(reset){
   for(const h of part){
     if(h.a!==last){html+=`<h2 class="grp">${esc(h.a)}</h2>`;last=h.a}
     const l=low(h);
-    html+=`<button class="row" data-i="${h._i}">${h.ph&&h.ph.length?`<img class="th" src="${esc(PHU(h.ph[0],240))}" referrerpolicy="no-referrer" alt="" loading="lazy">`:''}<div class="nm"><h3>${esc(h._n)}</h3><div class="ar">${esc(h.a)}</div></div>${l!=null?`<div class="pr">từ<b>${fmt(l)}</b></div>`:''}</button>`;
+    html+=`<button class="row" data-i="${h._i}">${h.ph&&h.ph.length?`<img class="th" src="${esc(PHU(h.ph[0],240))}" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div class="nm"><h3>${esc(h._n)}</h3><div class="ar">${esc(h.a)}</div></div>${l!=null?`<div class="pr">từ<b>${fmt(l)}</b></div>`:''}</button>`;
   }
   shown+=part.length;
   $('#list').insertAdjacentHTML('beforeend',html);
@@ -321,7 +321,7 @@ function drawDet(){
   <div class="kar">${esc(h.a)}</div><h2>${esc(h._n)}</h2>
   ${l!=null?`<div class="from">Giá ${add?'gửi khách':'CTV'} từ <b>${fmt(l)}đ</b>/${U(h)}</div>`:''}
   ${h.ad?`<div class="addr">${esc(h.ad)}</div>`:''}
-  ${h.ph&&h.ph.length?`<div class="gal" aria-label="Ảnh khách sạn">${h.ph.map((u,i)=>`<button data-ph="${i}" aria-label="Xem ảnh ${i+1}"><img src="${esc(PHU(u,1000))}" referrerpolicy="no-referrer" alt="${esc(h._n)} – ảnh ${i+1}" loading="lazy"></button>`).join('')}</div>`:''}
+  ${h.ph&&h.ph.length?`<div class="gal" aria-label="Ảnh khách sạn">${h.ph.map((u,i)=>`<button data-ph="${i}" aria-label="Xem ảnh ${i+1}"><img src="${esc(PHU(u,1000))}" referrerpolicy="no-referrer" alt="${esc(h._n)} – ảnh ${i+1}" loading="lazy" onerror="this.remove()"></button>`).join('')}</div>`:''}
   <div class="step"><strong>Phí dịch vụ của bạn</strong><button data-st="-1" aria-label="Giảm 50 nghìn">−</button><input id="fk" type="number" inputmode="numeric" min="0" step="50" value="${add/1000}" aria-label="Phí của bạn, nghìn đồng mỗi phòng mỗi đêm"><span>k</span><button data-st="1" aria-label="Tăng 50 nghìn">+</button>
   <small>${h.cr?'Du thuyền: cộng thêm cho mỗi cabin/đêm (ngủ đêm) hoặc mỗi khách (daily, dinner).':'Cộng thêm cho mỗi phòng/đêm (phòng 2-4 phòng ngủ, villa, family cộng theo số phòng).'} Bảng giá, báo giá, ảnh và bài đăng tự cộng sẵn. Phụ thu giữ nguyên.</small></div>
   <div class="seg" role="group" aria-label="Nội dung"><button data-dt="gia" aria-pressed="${dtab==='gia'}">Bảng giá</button><button data-dt="pt" aria-pressed="${dtab==='pt'}">Phụ thu & điều kiện</button>${h.img?`<a href="${esc(h.img)}" target="_blank" rel="noopener">${h.cr?'Ảnh tàu':'Ảnh KS'} ↗</a>`:''}</div>
