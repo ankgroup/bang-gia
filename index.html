@@ -527,7 +527,7 @@ Promise.all(['flights.json','flights_jp.json'].map(u=>fetch(u).then(r=>r.ok?r.js
     D.forEach(h=>{h._l=low(h);h._n=nice(h.n);h._k=norm(h._n+' '+h.n+' '+h.a+' '+(h.ad||''))});
     const ro={'Quỹ phòng Tết 2027':-1,'Miền Bắc':0,'Miền Trung':1,'Miền Nam':2};
     D.sort((x,y)=>(ro[x.r]-ro[y.r])||x.a.localeCompare(y.a,'vi')||x._n.localeCompare(y._n,'vi'));D.forEach((h,i)=>h._i=i);
-    $('#stat').textContent=`${D.filter(h=>!h.cr).length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · ${new Set(D.map(h=>h.a)).size} điểm đến · vé máy bay đoàn · cập nhật 25/12/2026`;$('#nks').textContent=D.length.toLocaleString('vi-VN');
+    $('#stat').textContent=`${D.filter(h=>!h.cr).length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · ${new Set(D.map(h=>h.a)).size} điểm đến · vé máy bay đoàn · cập nhật 26/12/2026`;$('#nks').textContent=D.length.toLocaleString('vi-VN');
     $('#load').remove();history.replaceState(null,'');areas();filter();
   }catch(e){$('#load').textContent='Không tải được dữ liệu, vui lòng mở lại trang.'}
 })();
