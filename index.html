@@ -276,12 +276,16 @@ body.d header{position:static}
 <p class="note">Giá trên là <b>giá bán lẻ</b> cho khách (VNĐ/người lớn). CTV bán đúng giá này và được hưởng 65% hoa hồng (số "CTV hưởng" ở mỗi lịch). Số chỗ thay đổi liên tục: liên hệ ANK giữ chỗ trước khi chốt khách. Chương trình chi tiết, giá trẻ em, phụ thu phòng đơn, visa: hỏi ANK.</p>
 </section>
 <section id="combo" hidden>
+<div class="seg" id="cks" role="group" aria-label="Loại combo" style="margin:0 0 8px"><button data-ck="bay" aria-pressed="true">✈️ Combo đường bay</button><button data-ck="bo" aria-pressed="false">🚌 Combo đường bộ (xe + phòng)</button></div>
+<div id="cbay">
 <div class="tabs" id="cbs" role="group" aria-label="Điểm đến combo" style="margin-top:0"></div>
 <div class="fbar"><select id="cmon" aria-label="Tháng đi"></select><select id="csao" aria-label="Hạng khách sạn"><option value="">KS 3 và 4 sao</option><option value="3">KS 3 sao</option><option value="4">KS 4 sao</option></select>
 </div>
 <p class="info" id="ccnt"></p>
 <div id="clist"></div>
 <p class="note">Giá combo VNĐ/khách, gồm <b>vé máy bay khứ hồi + phòng khách sạn</b> (2 người lớn ở chung 1 phòng, hạng phòng thấp nhất). Giá trên là <b>giá bán lẻ</b> cho khách. CTV bán đúng giá này và được hưởng 60% hoa hồng (số "CTV hưởng" ở mỗi ngày bay). Không áp dụng dịp lễ Tết; đêm cuối tuần có thể khác giá. Vé đoàn: cọc ngay khi chốt, không hoàn. Liên hệ ANK giữ chỗ và xác nhận phòng trước khi chốt khách.</p>
+</div>
+<div id="cbo" hidden><p class="info" style="background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px">Combo xe + phòng (Sapa…) ANK đang cập nhật, sắp có ạ.</p></div>
 </section>
 </main>
 <footer class="wrap">Giá CTV tính theo VNĐ/phòng/đêm, đã gồm phí, chưa gồm phí dịch vụ CTV tự cộng. Lễ tết, cao điểm và giá năm 2027 cần xác nhận lại trước khi báo khách. Đặt phòng: ANK Group – Zalo 0799.636.828 - 0868.930.396 · Hotline <a href="tel:0868930396">0868.930.396</a>.</footer>
@@ -623,6 +627,7 @@ function crender(){
 function cpost(h,x){return `🏝️ COMBO ${esc0(x[0]).toUpperCase()} – ${h.b.toUpperCase()} ${x[10]+1}N${x[10]}Đ\n🏨 ${h.h} ${h.s}⭐ (${h.kv})\n✈️ Vé khứ hồi ${x[7]}${x[8]?' · '+x[8]:''}\n🛫 Đi: ${dmy(x[1])} ${x[3]} (${x[4]})\n🛬 Về: ${dmy(x[2])} ${x[5]} (${x[6]})\n💰 Giá: ${fmt(cp(x))}đ/khách (vé + phòng, 2 người/phòng)\n🔥 Chỉ còn ${x[9]} chỗ – inbox ngay để giữ chỗ!\n📞 ANK Group – Zalo: 0799.636.828 - 0868.930.396 · Hotline: 0868.930.396\n👉 Vào nhóm Zalo săn deal của ANK: https://zalo.me/g/iwexlu862`}
 const esc0=s=>String(s);
 $('#cbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cbd=b.dataset.cb;$('#cmon').value='';cdests();cmonths();crender()});
+$('#cks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('#cks button'))x.setAttribute('aria-pressed',x===b);$('#cbay').hidden=b.dataset.ck!=='bay';$('#cbo').hidden=b.dataset.ck!=='bo'});
 $('#cmon').addEventListener('change',crender);$('#csao').addEventListener('change',crender);
 $('#combo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.co){const [i,j]=b.dataset.co.split('-').map(Number),h=CB[i],x=h.o[j];modal('Bài đăng gửi khách',`<textarea aria-label="Nội dung bài đăng">${esc(cpost(h,x))}</textarea><button class="go" id="cp">Copy bài đăng</button><small id="cpm">Giá bán lẻ cho khách. Bạn hưởng ${fmt(x[12])}đ/khách.</small>`);$('#cp').onclick=copyTA}});
