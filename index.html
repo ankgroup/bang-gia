@@ -607,7 +607,7 @@ Promise.all(['flights.json','flights_jp.json'].map(u=>fetch(u).then(r=>r.ok?r.js
     D.forEach(h=>{h._l=low(h);h._n=nice(h.n);h._k=norm(h._n+' '+h.n+' '+h.a+' '+(h.ad||''))});
     const ro={'Quỹ phòng Tết 2027':-1,'Miền Bắc':0,'Miền Trung':1,'Miền Nam':2};
     D.sort((x,y)=>(ro[x.r]-ro[y.r])||x.a.localeCompare(y.a,'vi')||x._n.localeCompare(y._n,'vi'));D.forEach((h,i)=>h._i=i);
-    $('#stat').textContent=`Quỹ phòng Tết · tour trong nước & quốc tế · vé máy bay đoàn · ${D.filter(h=>!h.cr&&h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · cập nhật 28/12/2026`;
+    $('#stat').textContent=`Quỹ phòng Tết · tour trong nước & quốc tế · vé máy bay đoàn · ${D.filter(h=>!h.cr&&h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · cập nhật 29/12/2026`;
     $('#load').remove();history.replaceState(null,'');$('#nquy').textContent=D.filter(h=>h.r==='Quỹ phòng Tết 2027').length;$('#nks').textContent=D.filter(h=>h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN');if($('#mt [data-v=quy]').getAttribute('aria-pressed')==='true')reg='Quỹ phòng Tết 2027';for(const x of document.querySelectorAll('#tabs button'))x.setAttribute('aria-pressed',x.dataset.r===reg);areas();filter();
   }catch(e){$('#load').textContent='Không tải được dữ liệu, vui lòng mở lại trang.'}
 })();
