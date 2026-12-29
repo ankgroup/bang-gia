@@ -205,6 +205,30 @@ body.d header{position:static}
 .qa .go2{background:var(--acc)}
 .qa .ln{background:transparent;color:var(--mut);border:1.5px solid var(--line)}
 #tlist .fl{display:block}#tlist .fl .pr{text-align:left;margin:8px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}#tlist .fl .pr small{display:inline}#tlist .fl>button{width:100%}
+
+/* menu v3 + zalo + combo */
+.mt{grid-template-columns:repeat(5,1fr);gap:5px}
+.mt button{background:linear-gradient(160deg,#eaf6ff,#d4ecfb);color:var(--nav);border:1.5px solid #b9dcf3;border-radius:14px;padding:6px 2px!important;font-size:13px;line-height:1.2;box-shadow:0 2px 6px rgba(17,83,135,.10)}
+.mt button i{display:block;font-style:normal;font-size:22px;line-height:1.1;margin-bottom:2px}
+.mt button[aria-pressed=true]{background:linear-gradient(160deg,#ff9a2e,#ed7c02);color:#fff;border-color:#ed7c02;box-shadow:0 4px 12px rgba(237,124,2,.35)}
+.mt button[data-v=quy]:not([aria-pressed=true]){background:linear-gradient(160deg,#ffe9e6,#ffd2cc);border-color:#f3aaa1;color:#b3261e}
+.mt button[data-v=ks]:not([aria-pressed=true]){background:var(--soft);border-color:var(--line);color:var(--mut);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mt button:not([aria-pressed=true]){background:var(--soft);color:var(--ink);border-color:var(--line)}}
+.zg{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#0068ff,#2f8cff);color:#fff!important;text-decoration:none;box-shadow:0 4px 14px rgba(0,104,255,.25)}
+.zg .zi{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;color:#0068ff;display:grid;place-items:center;font:800 14px "Red Hat Display",sans-serif}
+.zg span:nth-child(2){flex:1}.zg b{display:block;font-size:15px}.zg small{font-size:12.5px;opacity:.9}
+.zg .zb{flex:none;background:#fff;color:#0068ff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+#cmon,#csao{flex:1 1 40%;padding:10px;border-radius:12px;border:1.5px solid var(--line);min-height:46px;background:var(--card);color:var(--ink)}
+.cbx{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.cbx summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer}
+.cbx summary::-webkit-details-marker{display:none}
+.cbx summary .nm{flex:1}.cbx h3{font-size:17px}.cbx .ar{color:var(--mut);font-size:13px;margin-top:3px}
+.cbx .st{color:#f5a400;letter-spacing:1px}
+.cbx summary .pr{flex:none;text-align:right;font-size:12px;color:var(--mut)}.cbx summary .pr b{display:block;font-size:18px;color:var(--acc)}
+.cbx .opt{padding:0 14px 6px}
+.cbx .fl{margin-bottom:8px;background:var(--bg)}
+.cbx .more2{margin:0 14px 12px}
+.cbx .le{color:var(--mut);font-size:12px;display:block}
 </style>
 </head>
 <body>
@@ -214,7 +238,7 @@ body.d header{position:static}
 <div class="ttl"><h1>Bảng giá CTV – ANK Group</h1><p id="stat">Đang tải…</p></div>
 <a class="lh" href="https://zalo.me/0799636828" target="_blank" rel="noopener">Liên hệ</a>
 </div>
-<div class="mt" id="mt" role="group" aria-label="Sản phẩm"><button aria-pressed="true" data-v="quy">🧧 Quỹ phòng <span id="nquy"></span></button><button aria-pressed="false" data-v="tour">Tour <span id="ntour"></span></button><button aria-pressed="false" data-v="vmb">Vé máy bay <span id="nvmb"></span></button><button aria-pressed="false" data-v="ks">Phòng lẻ <span id="nks"></span></button></div>
+<div class="mt" id="mt" role="group" aria-label="Sản phẩm"><button aria-pressed="true" data-v="quy"><i>🧧</i>Quỹ phòng <span id="nquy"></span></button><button aria-pressed="false" data-v="vmb"><i>✈️</i>Vé đoàn <span id="nvmb"></span></button><button aria-pressed="false" data-v="combo"><i>🏝️</i>Combo <span id="ncb"></span></button><button aria-pressed="false" data-v="tour"><i>🌏</i>Tour <span id="ntour"></span></button><button aria-pressed="false" data-v="ks"><i>🏨</i>Phòng khách sạn <span id="nks"></span></button></div>
 <div class="bar" id="ksbar">
 <input id="q" type="search" placeholder="Tìm tên khách sạn, du thuyền…" aria-label="Tìm khách sạn">
 <select id="area" aria-label="Điểm đến"><option value="">Điểm đến</option></select>
@@ -225,6 +249,7 @@ body.d header{position:static}
 </div></header>
 
 <main class="wrap">
+<a class="zg" href="https://zalo.me/g/iwexlu862" target="_blank" rel="noopener"><span class="zi">Zalo</span><span><b>Vào nhóm Zalo săn deal của ANK</b><small>Deal mới, quỹ phòng, vé giờ chót mỗi ngày</small></span><span class="zb">Tham gia</span></a>
 <section id="home">
 <p class="info" id="cnt"></p>
 <div id="load">Đang tải dữ liệu <span id="kb">0</span> KB…</div>
@@ -248,6 +273,14 @@ body.d header{position:static}
 <p class="info" id="tcnt"></p>
 <div id="tlist"></div>
 <p class="note">Giá trên là <b>giá bán lẻ</b> cho khách (VNĐ/người lớn). CTV bán đúng giá này và được hưởng 65% hoa hồng (số "CTV hưởng" ở mỗi lịch). Số chỗ thay đổi liên tục: liên hệ ANK giữ chỗ trước khi chốt khách. Chương trình chi tiết, giá trẻ em, phụ thu phòng đơn, visa: hỏi ANK.</p>
+</section>
+<section id="combo" hidden>
+<div class="tabs" id="cbs" role="group" aria-label="Điểm đến combo" style="margin-top:0"></div>
+<div class="fbar"><select id="cmon" aria-label="Tháng đi"></select><select id="csao" aria-label="Hạng khách sạn"><option value="">KS 3 và 4 sao</option><option value="3">KS 3 sao</option><option value="4">KS 4 sao</option></select>
+<div class="fee" style="flex:1;margin:0"><div class="chips"><strong>Cộng phí CTV:</strong><span id="cfee"></span><input id="ck" type="number" inputmode="numeric" min="0" placeholder="Số khác (k)" aria-label="Số tiền khác, nghìn đồng"><span>/khách</span></div></div></div>
+<p class="info" id="ccnt"></p>
+<div id="clist"></div>
+<p class="note">Giá combo VNĐ/khách, gồm <b>vé máy bay khứ hồi + phòng khách sạn</b> (2 người lớn ở chung 1 phòng, hạng phòng thấp nhất). "Giá CTV" là giá ANK bán cho CTV; "Giá lẻ gợi ý" là giá ANK bán khách lẻ trên web. Không áp dụng dịp lễ Tết; đêm cuối tuần có thể khác giá. Vé đoàn: cọc ngay khi chốt, không hoàn. Liên hệ ANK giữ chỗ và xác nhận phòng trước khi chốt khách.</p>
 </section>
 </main>
 <footer class="wrap">Giá CTV tính theo VNĐ/phòng/đêm, đã gồm phí, chưa gồm phí dịch vụ CTV tự cộng. Lễ tết, cao điểm và giá năm 2027 cần xác nhận lại trước khi báo khách. Đặt phòng: ANK Group – Zalo 0799.636.828 - 0868.930.396 · Hotline <a href="tel:0868930396">0868.930.396</a>.</footer>
@@ -563,11 +596,39 @@ $('#vmb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else if(b.dataset.cp!=null){const x=V[+b.dataset.cp];modal('Bài đăng gửi khách',`<textarea aria-label="Nội dung bài đăng">${esc(vpost(x))}</textarea><button class="go" id="cp">Copy bài đăng</button><small id="cpm">${vadd?'Đã cộng sẵn '+fmt(vadd)+'đ/vé của bạn.':'Đang là giá CTV, chưa cộng phần của bạn.'}</small>`);$('#cp').onclick=copyTA}});
 $('#vk').addEventListener('change',e=>{vadd=Math.max(0,Math.round(+e.target.value||0))*1000;vrender()});
 function setReg(r){reg=r;for(const x of document.querySelectorAll('#tabs button'))x.setAttribute('aria-pressed',x.dataset.r===r);if(D.length){areas();filter()}}
-function view(w){const v=w==='tour'||w==='vmb';
+function view(w){const v=w==='tour'||w==='vmb'||w==='combo';
   for(const x of document.querySelectorAll('#mt button'))x.setAttribute('aria-pressed',x.dataset.v===w);
-  if(cur)history.back();document.body.classList.toggle('v',v);$('#home').hidden=v;$('#vmb').hidden=w!=='vmb';$('#tour').hidden=w!=='tour';
+  if(cur)history.back();document.body.classList.toggle('v',v);$('#home').hidden=v;$('#vmb').hidden=w!=='vmb';$('#tour').hidden=w!=='tour';$('#combo').hidden=w!=='combo';
   if(w==='quy')setReg('Quỹ phòng Tết 2027');else if(w==='ks'&&reg==='Quỹ phòng Tết 2027')setReg('');window.scrollTo(0,0)}
 $('#mt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+/* combo vé + phòng */
+let CB=[],cbd='',cadd=0;const TH=['CN','T2','T3','T4','T5','T6','T7'];
+const dmy=s=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+const cp=o=>o[11]+cadd;
+function cdests(){const bs=[...new Set(CB.map(h=>h.b))];if(!bs.includes(cbd))cbd=bs[0];
+  $('#cbs').innerHTML=bs.map(b=>`<button data-cb="${esc(b)}" aria-pressed="${b===cbd}">${esc(b)} (${CB.filter(h=>h.b===b).length})</button>`).join('')}
+function cmonths(){const ms=[...new Set(CB.filter(h=>h.b===cbd).flatMap(h=>h.o.map(o=>o[1].slice(0,7))))].sort();const v=$('#cmon').value;
+  $('#cmon').innerHTML='<option value="">Tất cả các tháng</option>'+ms.map(m=>`<option value="${m}"${m===v?' selected':''}>Tháng ${+m.slice(5)}/${m.slice(0,4)}</option>`).join('')}
+function crender(){
+  $('#cfee').innerHTML=[0,100,200,300].map(f=>`<button data-cf="${f}" aria-pressed="${cadd===f*1000}">${f?'+'+f+'k':'Giá CTV'}</button>`).join('');
+  const m=$('#cmon').value,sao=$('#csao').value;
+  const L=CB.map((h,i)=>({h,i,o:h.o.map((o,j)=>[o,j]).filter(([o])=>!m||o[1].startsWith(m))})).filter(x=>x.h.b===cbd&&x.o.length&&(!sao||x.h.s==sao)).sort((a,b)=>a.o[0][0][11]-b.o[0][0][11]);
+  $('#ccnt').textContent=`${L.length} khách sạn · ${cbd} · bấm vào khách sạn để chọn ngày bay`;
+  $('#clist').innerHTML=L.map(({h,i,o},k)=>{const f=o[0][0];return `<details class="cbx"${k===0?' open':''}><summary><div class="nm"><h3>${esc(h.h)}</h3><div class="ar"><span class="st">${'★'.repeat(h.s)}</span> · ${esc(h.kv)} · ${o.length} ngày bay</div></div><div class="pr">từ<b>${fmt(cp(f))}</b>đ/khách · ${f[10]+1}N${f[10]}Đ</div></summary>
+  <div class="opt">${o.slice(0,10).map(([x,j])=>`<div class="fl"><div><div class="lg"><b>${TH[new Date(x[1]).getDay()]} ${dmy(x[1]).slice(0,5)} → ${dmy(x[2]).slice(0,5)}</b> · ${x[10]+1} ngày ${x[10]} đêm</div>
+    <div class="sub">Từ ${esc(x[0])} · ${esc(x[7])} · Đi ${esc(x[3])} ${esc(x[4])} · Về ${esc(x[5])} ${esc(x[6])}${x[8]?' · '+esc(x[8]):''}</div>
+    <span class="seat${x[9]<=5?' low':''}">Còn ${x[9]} chỗ</span></div>
+    <div class="pr"><b>${fmt(cp(x))}</b><small>đ/khách${cadd?' (đã cộng phí)':' · giá CTV'}</small><small class="le">Giá lẻ gợi ý ${fmt(x[12])}</small></div>
+    <button data-co="${i}-${j}">Tạo bài đăng</button></div>`).join('')}${o.length>10?`<p class="info">Đang hiện 10 ngày bay giá thấp nhất trong ${o.length} ngày. Chọn tháng để xem thêm.</p>`:''}</div></details>`}).join('')||'<p class="info">Không có combo trong tháng này.</p>'}
+function cpost(h,x){return `🏝️ COMBO ${esc0(x[0]).toUpperCase()} – ${h.b.toUpperCase()} ${x[10]+1}N${x[10]}Đ\n🏨 ${h.h} ${h.s}⭐ (${h.kv})\n✈️ Vé khứ hồi ${x[7]}${x[8]?' · '+x[8]:''}\n🛫 Đi: ${dmy(x[1])} ${x[3]} (${x[4]})\n🛬 Về: ${dmy(x[2])} ${x[5]} (${x[6]})\n💰 Giá: ${fmt(cp(x))}đ/khách (vé + phòng, 2 người/phòng)\n🔥 Chỉ còn ${x[9]} chỗ – inbox ngay để giữ chỗ!\n📞 ANK Group – Zalo: 0799.636.828 - 0868.930.396 · Hotline: 0868.930.396\n👉 Vào nhóm Zalo săn deal của ANK: https://zalo.me/g/iwexlu862`}
+const esc0=s=>String(s);
+$('#cbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cbd=b.dataset.cb;$('#cmon').value='';cdests();cmonths();crender()});
+$('#cmon').addEventListener('change',crender);$('#csao').addEventListener('change',crender);
+$('#ck').addEventListener('change',e=>{cadd=Math.max(0,Math.round(+e.target.value||0))*1000;crender()});
+$('#combo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cf!=null){cadd=+b.dataset.cf*1000;$('#ck').value='';crender()}
+  else if(b.dataset.co){const [i,j]=b.dataset.co.split('-').map(Number),h=CB[i],x=h.o[j];modal('Bài đăng gửi khách',`<textarea aria-label="Nội dung bài đăng">${esc(cpost(h,x))}</textarea><button class="go" id="cp">Copy bài đăng</button><small id="cpm">${cadd?'Đã cộng sẵn '+fmt(cadd)+'đ/khách của bạn.':'Đang là giá CTV, chưa cộng phần của bạn.'}</small>`);$('#cp').onclick=copyTA}});
+fetch('combo.json').then(r=>r.ok?r.json():[]).then(a=>{CB=a;if(!CB.length){$('#mt [data-v=combo]').hidden=true;return}$('#ncb').textContent=CB.length+' KS';cdests();cmonths();crender()}).catch(()=>{$('#mt [data-v=combo]').hidden=true});
 /* tours */
 let T=[],tk='Nội địa',tg='';
 function tkinds(){$('#tks').innerHTML=['Nội địa','Quốc tế'].map(k=>`<button data-tk="${k}" aria-pressed="${k===tk}">Tour ${k.toLowerCase()} (${T.filter(x=>x.k===k).length})</button>`).join('')}
@@ -607,7 +668,7 @@ Promise.all(['flights.json','flights_jp.json'].map(u=>fetch(u).then(r=>r.ok?r.js
     D.forEach(h=>{h._l=low(h);h._n=nice(h.n);h._k=norm(h._n+' '+h.n+' '+h.a+' '+(h.ad||''))});
     const ro={'Quỹ phòng Tết 2027':-1,'Miền Bắc':0,'Miền Trung':1,'Miền Nam':2};
     D.sort((x,y)=>(ro[x.r]-ro[y.r])||x.a.localeCompare(y.a,'vi')||x._n.localeCompare(y._n,'vi'));D.forEach((h,i)=>h._i=i);
-    $('#stat').textContent=`Quỹ phòng Tết · tour trong nước & quốc tế · vé máy bay đoàn · ${D.filter(h=>!h.cr&&h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · cập nhật 29/12/2026`;
+    $('#stat').textContent=`Quỹ phòng Tết · vé đoàn · combo · tour · ${D.filter(h=>!h.cr&&h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN')} khách sạn · ${D.filter(h=>h.cr).length} du thuyền · cập nhật 29/12/2026`;
     $('#load').remove();history.replaceState(null,'');$('#nquy').textContent=D.filter(h=>h.r==='Quỹ phòng Tết 2027').length;$('#nks').textContent=D.filter(h=>h.r!=='Quỹ phòng Tết 2027').length.toLocaleString('vi-VN');if($('#mt [data-v=quy]').getAttribute('aria-pressed')==='true')reg='Quỹ phòng Tết 2027';for(const x of document.querySelectorAll('#tabs button'))x.setAttribute('aria-pressed',x.dataset.r===reg);areas();filter();
   }catch(e){$('#load').textContent='Không tải được dữ liệu, vui lòng mở lại trang.'}
 })();
